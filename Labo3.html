@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script>
+        function functie() {
+            datum1 = document.getElementById("datum").value;
+            datum = new Date(datum1);
+            volgendedatum = new Date(datum1);
+            weekdag = datum.getDay();
+            uitvoer = "<b><u>Nog te werken voor deze week:</b></u><br>";
+            if (weekdag == 6 || weekdag == 0) {
+                document.getElementById("uitvoer").innerHTML = uitvoer;
+            }
+            else {
+                // TIJD OMVORMEN
+                tijdstip = document.getElementById("tijd").value;
+                tijdstip1 = tijdstip.split(":");
+                uren = parseInt(tijdstip1[0]);
+                minuten = parseInt(tijdstip1[1]);
+                urenwerken = 0;
+                minutenwerken = 0;
+                if (uren < 8) {
+                    urenwerken = 8;
+                }
+                else if (uren > 17) {
+                    urenwerken = 0;
+                }
+                else if (uren == 12) {
+                    urenwerken = 4;
+                }
+                else if (uren > 12 && uren < 17) {
+                    urenwerken = Math.floor((1020 - (uren * 60 + minuten)) / 60);
+                    minutenwerken = (1020 - (uren * 60 + minuten)) % 60;
+                }
+                else if (uren > 7 && uren < 12) {
+                    urenwerken = Math.floor(((1020 - (uren * 60 + minuten)) / 60) - 1);
+                    minutenwerken = (1020 - (uren * 60 + minuten)) % 60;
+                }
+                // DATUM OMVORMEN
+                dag = datum.getDate();
+                for (i = weekdag, j = 0; i < 6; i++) {
+                    if (j == 0 && uren < 17) {
+                        uitvoer += datum.toDateString() + ": " + urenwerken + "u " + minutenwerken + "m<br>";
+                        j++;
+                    }
+                    else {
+                        uitvoer += volgendedatum.toDateString(volgendedatum.setDate(volgendedatum.getDate() + 1)) + ": 8u 0m<br>";
+                    }
+                }
+                if (weekdag == 5) {
+                    uitvoer = "<b><u>Nog te werken voor deze week:</b></u><br>";
+                }
+                // DE FUNCTIE UITVOEREN
+                document.getElementById("uitvoer").innerHTML = uitvoer;
+            }
+        }
+    </script>
+</head>
+<body>
+    <form>
+    <fieldset>
+        <legend>
+            Nog te werken dagen, uren en minuten.
+        </legend>
+        <label for="datum">
+            Kies een datum:
+        </label>
+        <br />
+        <input type="date" id="datum"/>
+        <br />
+        <br />
+        <label for="tijd">
+            Kies een tijdstip:
+        </label>
+        <br />
+        <input type="time" id="tijd"/>
+        <br />
+        <br />
+        <input type="button" value="Bepaal hoeveel je deze week nog moet werken." onclick="functie()"/>
+        <br />
+        <p id="uitvoer"></p>
+    </fieldset>
+    </form>
+</body>
+</html>
